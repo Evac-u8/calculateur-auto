@@ -59,7 +59,7 @@ async function waitForSite(request) {
     // Every main navigation item must activate its matching section.
     const navTargets = ['accueil','calculateur','express','guides','budget','scenarios','faq','methodologie','glossaire','checklist','sources','comment-ca-marche','apropos','contact'];
     for (const id of navTargets) {
-      await page.locator('nav button[onclick*="showPage(\\'' + id + '\\')"]').click();
+      await page.locator('nav button[onclick*="' + id + '"]').click();
       check('Navigation vers #' + id, await page.locator('#' + id + '.page.active').count() === 1);
     }
 
@@ -125,10 +125,10 @@ async function waitForSite(request) {
 
     // Responsive layout: no horizontal page overflow on phone and tablet widths.
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.locator('nav button[onclick*="showPage(\\'accueil\\')"]').click();
+    await page.locator('nav button[onclick*="accueil"]').click();
     const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     check('Affichage mobile sans débordement horizontal', !mobileOverflow);
-    await page.locator('nav button[onclick*="showPage(\\'calculateur\\')"]').click();
+    await page.locator('nav button[onclick*="calculateur"]').click();
     const mobileCalcOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     check('Calculateur mobile sans débordement horizontal', !mobileCalcOverflow);
     await page.setViewportSize({ width: 768, height: 900 });
