@@ -106,7 +106,7 @@ async function waitForSite(request) {
     check('Résultat final visible', await page.locator('#step4.active').count() === 1);
 
     // Energy mode switching must preserve working input/result fields.
-    await page.getByRole('button', { name: 'Calculateur', exact: true }).first().click();
+    await page.getByRole('button', { name: /REFAIRE UN CALCUL/i }).click();
     await page.locator('#typeVehicule').selectOption({ label: 'Électrique' });
     check('Mode électrique sélectionnable', await page.locator('#energyElectricFields').evaluate(el => el.classList.contains('active')));
     await page.locator('#typeVehicule').selectOption({ label: 'Hybride' });
