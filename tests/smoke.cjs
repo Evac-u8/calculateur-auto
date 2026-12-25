@@ -56,6 +56,17 @@ async function waitForSite(request) {
       check('Page ' + path, res.status() === 200, 'HTTP ' + res.status());
     }
 
+    // Every main navigation item must activate its matching section.
+    const navTargets = ['accueil','calculateur','express','guides','budget','scenarios','faq','methodologie','glossaire','checklist','sources','comment-ca-marche','apropos','contact'];
+    for (const id of navTargets) {
+      await page.locator('nav button[onclick*="showPage(\\'' + id + '\\')"]').click();
+      check('Navigation vers #' + id, await page.locator('#' + id + '.page.active').count() === 1);
+    }
+
+    const adsTxt = await (await page.request.get(BASE + '/ads.txt')).text();
+    check('ads.txt identifiant éditeur correct', adsTxt.includes('pub-7169956671861717'));
+    check('Script AdSense présent', await page.locator('script[src*="adsbygoogle.js?client=ca-pub-7169956671861717"]').count() > 0);
+
     // Express: known input set must total $6,290 per year.
     await page.getByRole('button', { name: /Express/ }).first().click();
     await page.locator('#expressKm').fill('20000');
@@ -111,6 +122,18 @@ async function waitForSite(request) {
     check('Mode électrique sélectionnable', await page.locator('#energyElectricFields').evaluate(el => el.classList.contains('active')));
     await page.locator('#typeVehicule').selectOption({ label: 'Hybride' });
     check('Mode hybride sélectionnable', await page.locator('#energyHybridFields').evaluate(el => el.classList.contains('active')));
+
+    // Responsive layout: no horizontal page overflow on phone and tablet widths.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.locator('nav button[onclick*="showPage(\\'accueil\\')"]').click();
+    const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    check('Affichage mobile sans débordement horizontal', !mobileOverflow);
+    await page.locator('nav button[onclick*="showPage(\\'calculateur\\')"]').click();
+    const mobileCalcOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    check('Calculateur mobile sans débordement horizontal', !mobileCalcOverflow);
+    await page.setViewportSize({ width: 768, height: 900 });
+    const tabletOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
+    check('Affichage tablette sans débordement horizontal', !tabletOverflow);
 
     check('Aucune erreur JavaScript navigateur', pageErrors.length === 0, pageErrors.join(' | '));
   } finally {
