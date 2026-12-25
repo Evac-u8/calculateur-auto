@@ -205,8 +205,8 @@ async function waitForSite(request) {
     const mobileOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     check('Affichage mobile sans débordement horizontal', !mobileOverflow);
     await page.locator('nav button[onclick*="calculateur"]').click();
-    const mobileCalcOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
-    check('Calculateur mobile sans débordement horizontal', !mobileCalcOverflow);
+    const mobileCalcOverflow = await page.evaluate(() => ({ overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1, documentWidth: document.documentElement.scrollWidth, viewport: document.documentElement.clientWidth, elements: [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > document.documentElement.clientWidth + 1).map(el => ({tag:el.tagName,id:el.id,className:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right),width:Math.round(el.getBoundingClientRect().width)})).slice(0,20) }));
+    check('Calculateur mobile sans débordement horizontal', !mobileCalcOverflow.overflow, JSON.stringify(mobileCalcOverflow));
     await page.setViewportSize({ width: 768, height: 900 });
     const tabletOverflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
     check('Affichage tablette sans débordement horizontal', !tabletOverflow);
