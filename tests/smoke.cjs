@@ -116,12 +116,88 @@ async function waitForSite(request) {
     check('Calcul détaillé proche de 10 589,02 $', detailedAnnual.includes('10589'), detailedAnnual);
     check('Résultat final visible', await page.locator('#step4.active').count() === 1);
 
-    // Energy mode switching must preserve working input/result fields.
+    // Full electric calculation: 20,000 km × 18 kWh/100 km × $0.12 plus depreciation and permit.
     await page.getByRole('button', { name: /REFAIRE UN CALCUL/i }).click();
     await page.locator('#typeVehicule').selectOption({ label: 'Électrique' });
     check('Mode électrique sélectionnable', await page.locator('#energyElectricFields').evaluate(el => el.classList.contains('active')));
+    await page.locator('#anneeVehicule').fill('2022');
+    await page.locator('#marqueVehicule').fill('Tesla');
+    await page.locator('#modeleVehicule').fill('Model 3');
+    await page.locator('#prixAchat').fill('20000');
+    await page.locator('#valeurActuelle').fill('15000');
+    await page.locator('#anneesPossession').fill('3');
+    await page.locator('#kmActuel').fill('40000');
+    await page.locator('#step1 button.next').click();
+    await page.locator('#kmAnnuel').fill('20000');
+    await page.locator('#consommationElectrique').fill('18');
+    await page.locator('#prixElectricite').fill('0.12');
+    await page.locator('#autreElectricite').fill('0');
+    await page.locator('#miseFonds').fill('20000');
+    await page.locator('#taux').fill('0');
+    await page.locator('#duree').fill('0');
+    await page.locator('#step2 button.next').click();
+    await page.locator('#assurance').fill('0');
+    await page.locator('#permis').selectOption('50.23');
+    await page.locator('#immatriculation').fill('0');
+    await page.locator('#transport').fill('0');
+    await page.locator('#entretien').fill('0');
+    await page.locator('#pneus').fill('0');
+    await page.locator('#reparations').fill('0');
+    await page.locator('#stationnement').fill('0');
+    await page.locator('#lavage').fill('0');
+    await page.locator('#autres').fill('0');
+    await page.locator('#step3 button.calculate').click();
+    const electricAnnual = normalized(await page.locator('#rAnnuel').innerText());
+    check('Calcul électrique proche de 2 148,90 $', electricAnnual.includes('2148,90'), electricAnnual);
+
+    // Comparison must identify the lower annual cost.
+    await page.locator('#comparaisonNom').fill('Honda CR-V');
+    for (const [id, value] of Object.entries({
+      comparaisonCarburant:'3000', comparaisonAssurance:'1000',
+      comparaisonEntretien:'1000', comparaisonPneus:'400',
+      comparaisonReparations:'500', comparaisonDepreciation:'3000',
+      comparaisonInterets:'500', comparaisonAutres:'1000',
+      comparaisonKm:'20000'
+    })) await page.locator('#' + id).fill(value);
+    await page.getByRole('button', { name: /COMPARER LES COÛTS/i }).click();
+    check('Comparateur identifie le véhicule le moins cher', (await page.locator('#comparisonWinner').innerText()).includes('Tesla Model 3'));
+
+    // Hybrid calculation combines fuel and electricity.
+    await page.getByRole('button', { name: /REFAIRE UN CALCUL/i }).click();
     await page.locator('#typeVehicule').selectOption({ label: 'Hybride' });
     check('Mode hybride sélectionnable', await page.locator('#energyHybridFields').evaluate(el => el.classList.contains('active')));
+    await page.locator('#anneeVehicule').fill('2022');
+    await page.locator('#marqueVehicule').fill('Toyota');
+    await page.locator('#modeleVehicule').fill('Prius rechargeable');
+    await page.locator('#prixAchat').fill('20000');
+    await page.locator('#valeurActuelle').fill('15000');
+    await page.locator('#anneesPossession').fill('3');
+    await page.locator('#kmActuel').fill('40000');
+    await page.locator('#step1 button.next').click();
+    await page.locator('#kmAnnuel').fill('20000');
+    await page.locator('#consommation').fill('8');
+    await page.locator('#prixEssence').fill('1.70');
+    await page.locator('#consommationHybrideElectrique').fill('18');
+    await page.locator('#prixElectriciteHybride').fill('0.12');
+    await page.locator('#autreElectriciteHybride').fill('0');
+    await page.locator('#autreCarburant').fill('0');
+    await page.locator('#miseFonds').fill('20000');
+    await page.locator('#taux').fill('0');
+    await page.locator('#duree').fill('0');
+    await page.locator('#step2 button.next').click();
+    await page.locator('#assurance').fill('0');
+    await page.locator('#permis').selectOption('50.23');
+    await page.locator('#immatriculation').fill('0');
+    await page.locator('#transport').fill('0');
+    await page.locator('#entretien').fill('0');
+    await page.locator('#pneus').fill('0');
+    await page.locator('#reparations').fill('0');
+    await page.locator('#stationnement').fill('0');
+    await page.locator('#lavage').fill('0');
+    await page.locator('#autres').fill('0');
+    await page.locator('#step3 button.calculate').click();
+    const hybridAnnual = normalized(await page.locator('#rAnnuel').innerText());
+    check('Calcul hybride proche de 4 868,90 $', hybridAnnual.includes('4868,90'), hybridAnnual);
 
     // Responsive layout: no horizontal page overflow on phone and tablet widths.
     await page.setViewportSize({ width: 390, height: 844 });
