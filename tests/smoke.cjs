@@ -57,7 +57,7 @@ async function waitForSite(request) {
     }
 
     // Express: known input set must total $6,290 per year.
-    await page.getByRole('button', { name: 'Express', exact: true }).first().click();
+    await page.getByRole('button', { name: /Express/ }).first().click();
     await page.locator('#expressKm').fill('20000');
     await page.locator('#expressConso').fill('8.5');
     await page.locator('#expressPrixEssence').fill('1.70');
@@ -73,7 +73,7 @@ async function waitForSite(request) {
     check('Calcul express annuel = 6 290 $', expressAnnual.includes('6290'), expressAnnual);
 
     // Detailed calculator: example documented in the methodology.
-    await page.getByRole('button', { name: 'Calculateur', exact: true }).first().click();
+    await page.getByRole('button', { name: /Calculateur/ }).first().click();
     await page.locator('#anneeVehicule').fill('2021');
     await page.locator('#marqueVehicule').fill('Toyota');
     await page.locator('#modeleVehicule').fill('RAV4');
