@@ -1033,6 +1033,70 @@ et non de Calculateur Auto Québec.
 </div>
 </section>
 
+<section id="express" class="page">
+<div class="card article">
+<h1>⚡ Calcul express du coût automobile</h1>
+<p>Obtenez rapidement une estimation de vos dépenses automobiles mensuelles. Entrez vos chiffres annuels et votre paiement mensuel, puis lancez le calcul.</p>
+<div class="section-note"><strong>Ce calcul estime les sorties d'argent :</strong> carburant, paiement du véhicule, assurance, entretien, pneus, réparations, permis, immatriculation, stationnement et autres dépenses. Il n'inclut pas la dépréciation.</div>
+<div class="field-grid">
+<div><label for="expressKm">Kilométrage annuel (km)</label><input id="expressKm" type="number" min="1" step="1" value="20000"></div>
+<div><label for="expressConso">Consommation (L/100 km)</label><input id="expressConso" type="number" min="0" step="0.1" value="8.5"></div>
+<div><label for="expressPrixEssence">Prix de l'essence ($/L)</label><input id="expressPrixEssence" type="number" min="0" step="0.001" value="1.70"></div>
+<div><label for="expressPaiement">Paiement du véhicule ($/mois)</label><input id="expressPaiement" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="expressAssurance">Assurance ($/année)</label><input id="expressAssurance" type="number" min="0" step="0.01" value="1200"></div>
+<div><label for="expressEntretien">Entretien et réparations ($/année)</label><input id="expressEntretien" type="number" min="0" step="0.01" value="1500"></div>
+<div><label for="expressPneus">Pneus ($/année)</label><input id="expressPneus" type="number" min="0" step="0.01" value="400"></div>
+<div><label for="expressRegistre">Permis et immatriculation ($/année)</label><input id="expressRegistre" type="number" min="0" step="0.01" value="300"></div>
+<div><label for="expressStationnement">Stationnement ($/année)</label><input id="expressStationnement" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="expressAutres">Autres dépenses ($/année)</label><input id="expressAutres" type="number" min="0" step="0.01" value="0"></div>
+</div>
+<div id="expressError" class="error" role="alert" aria-live="polite"></div>
+<button type="button" class="calculate" style="width:100%;margin-top:22px" onclick="calculerExpress()">⚡ CALCULER MON COÛT EXPRESS</button>
+<div id="expressResult" class="result-card" style="display:none" aria-live="polite">
+<h2>Votre estimation</h2>
+<div class="hero"><div class="hero-title">COÛT MENSUEL ESTIMÉ</div><div class="hero-value" id="expressMensuel">—</div></div>
+<div class="row"><span>Coût annuel estimé</span><strong id="expressAnnuel">—</strong></div>
+<div class="row"><span>Coût par kilomètre</span><strong id="expressParKm">—</strong></div>
+<div class="row"><span>Carburant par année</span><strong id="expressCarburant">—</strong></div>
+<p class="small">Le paiement mensuel est inclus tel quel; le calcul ne sépare pas le capital et les intérêts et n'est pas une estimation de dépréciation.</p>
+</div>
+<div class="article-box"><strong>Besoin d'une analyse plus complète?</strong> Le calculateur détaillé ajoute la dépréciation, le financement et les projections.</div>
+<button type="button" class="calculate" onclick="showPage('calculateur')">Ouvrir le calculateur complet</button>
+</div>
+</section>
+
+<section id="budget" class="page">
+<div class="card article">
+<h1>💰 Budget automobile : combien devriez-vous vraiment prévoir?</h1>
+
+<p>Le prix affiché chez le concessionnaire ou le paiement annoncé n'est qu'une partie du coût d'une automobile. Un budget réaliste doit tenir compte des dépenses prévisibles et des coûts économiques.</p>
+<div class="info-grid">
+<div class="info-card"><h3>Coûts fixes</h3><p>Assurance, immatriculation, permis, financement et certains frais récurrents.</p></div>
+<div class="info-card"><h3>Coûts variables</h3><p>Carburant, entretien, réparations, pneus, lavage et stationnement.</p></div>
+<div class="info-card"><h3>Coût économique</h3><p>La dépréciation représente la perte de valeur du véhicule et mérite d'être considérée même si aucun paiement n'est effectué pour elle.</p></div>
+</div>
+<h2>Un budget automobile plus réaliste</h2>
+<p>Pour planifier votre budget, commencez par vos kilomètres annuels. Estimez ensuite le carburant, l'assurance et les dépenses d'entretien. Ajoutez une réserve pour les pneus et les réparations et, lorsque pertinent, le financement et la dépréciation.</p>
+<div class="article-box"><strong>À retenir :</strong> une voiture qui semble abordable avec un paiement mensuel peut coûter beaucoup plus cher une fois toutes les dépenses additionnées.</div>
+
+</div>
+</section>
+
+<section id="scenarios" class="page">
+<div class="card article">
+<h1>🔎 Scénarios automobiles à comparer</h1>
+
+<p>Le meilleur choix n'est pas toujours celui dont le prix d'achat est le plus bas. Comparez plusieurs scénarios sur une même période.</p>
+<h2>Garder votre véhicule actuel</h2><p>Une voiture déjà payée peut avoir un coût mensuel relativement faible, mais il faut prévoir l'entretien, les réparations, les pneus et la dépréciation restante.</p>
+<h2>Acheter un véhicule plus récent</h2><p>Un véhicule plus récent peut réduire certaines réparations, mais son financement et sa dépréciation peuvent augmenter le coût total.</p>
+<h2>Acheter usagé</h2><p>Un véhicule usagé peut limiter la dépréciation initiale. Il faut toutefois considérer son historique, son kilométrage, son état et les réparations possibles.</p>
+<h2>Électrique ou hybride</h2><p>Le coût d'énergie peut être différent de celui d'un véhicule à essence. La comparaison doit aussi tenir compte du prix d'achat, du financement, de l'entretien et de la valeur de revente.</p>
+<div class="article-box"><strong>💡 Bonne méthode :</strong> comparez le coût annuel et le coût par kilomètre plutôt que seulement le paiement mensuel.</div>
+
+</div>
+</section>
+
+
 <section id="faq" class="page">
 <div class="card article">
 <h1>❓ Foire aux questions — coût réel d’une voiture</h1>
