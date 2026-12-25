@@ -54,6 +54,10 @@ async function waitForSite(request) {
     for (const path of pages) {
       const res = await page.request.get(BASE + path, { timeout: 20000 });
       check('Page ' + path, res.status() === 200, 'HTTP ' + res.status());
+      if (path.endsWith('/') && path !== '/guides/') {
+        const html = await res.text();
+        check('Code AdSense sur ' + path, html.includes('adsbygoogle.js?client=ca-pub-7169956671861717'));
+      }
     }
 
     // Every main navigation item must activate its matching section.
